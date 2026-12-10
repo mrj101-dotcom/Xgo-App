@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garland App — Easy Setup Program</title>
+<!-- Garland App v1.3.2 — single-file web app, works offline, no account -->
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #121212; color: #fff; font-size: 18px; }
+  header { padding: 18px 20px; background: linear-gradient(135deg, #14365d 0%, #0f766e 100%); border-bottom: 4px solid #FFCD00; }
+  header h1 { margin: 0; font-size: 26px; }
+  header p { margin: 4px 0 0; font-size: 18px; color: #e8f5e9; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  .banner { background: #FFCD00; color: #111; padding: 10px 14px; border-radius: 8px; font-size: 18px; margin-bottom: 16px; }
+  input[type="search"] { width: 100%; padding: 12px; font-size: 18px; border-radius: 20px; border: 1px solid #444; background: #282828; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 16px 0; }
+  .card { background: #181818; border: 1px solid #333; border-radius: 10px; padding: 12px; }
+  .card h3 { margin: 0 0 4px; font-size: 20px; }
+  .card p { margin: 0 0 8px; font-size: 17px; color: #ccc; }
+  .price { color: #FFCD00; font-weight: bold; font-size: 17px; }
+  button { background: #0f766e; color: #fff; font-size: 18px; border: none; border-radius: 20px; padding: 10px 16px; font-weight: bold; cursor: pointer; }
+  button.secondary { background: #282828; border: 1px solid #444; }
+  button.big { font-size: 18px; padding: 14px 20px; }
+  .wizard { background: #181818; border: 1px solid #FFCD00; border-radius: 10px; padding: 16px; margin: 16px 0; }
+  .step { display: none; }
+  .step.active { display: block; }
+  .help { background: #181818; border-radius: 10px; padding: 16px; margin: 16px 0; }
+  #reply { background: #282828; border-radius: 8px; padding: 12px; margin-top: 12px; min-height: 40px; font-size: 18px; }
+  .hidden { display: none; }
+
+  /* --- v1.3.2 app shell: navy / teal / gold, 18px body, separate pages --- */
+  :root { --navy: #14365d; --teal: #0f766e; --teal-dark: #0b5e57; --gold: #f5b301; --gold2: #ffcd00; }
+  body { font-size: 18px; padding-bottom: 84px; }
+  h1 { font-size: 26px; }
+  h2 { font-size: 22px; }
+  h3 { font-size: 20px; }
+  .app-header { max-width: 960px; margin: 0 auto; padding: 14px 16px 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .app-header .brand { font-weight: 800; font-size: 18px; letter-spacing: 1px; color: #0f766e; }
+  .app-header .app-name { font-weight: 700; font-size: 18px; }
+  .version-badge { display: inline-block; background: #14365d; color: #fff; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 12px; }
+  .offline-line { max-width: 960px; margin: 0 auto; padding: 0 16px 8px; font-size: 15px; color: #5b6b7a; }
+  .app-page { display: none; }
+  .app-page.active { display: block; }
+  .app-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 960px; background: #14365d; display: flex; gap: 4px; padding: 10px 8px calc(10px + env(safe-area-inset-bottom)); z-index: 50; box-shadow: 0 -4px 16px rgba(0,0,0,.25); border-radius: 16px 16px 0 0; }
+  .app-nav button { flex: 1; background: transparent; border: 2px solid transparent; color: #cfe3e3; font-size: 14px; font-weight: 700; padding: 12px 2px; min-height: 56px; border-radius: 12px; margin: 0; box-shadow: none; }
+  .app-nav button.active { background: #f5b301; color: #14365d; border-color: #f5b301; }
+  .back-btn { background: #fff !important; color: #14365d !important; border: 2px solid #14365d !important; font-size: 18px; padding: 12px 18px; min-height: 56px; margin: 12px 0; }
+  .hint-box { background: #e8f4fd; border: 2px solid #0f766e; border-radius: 14px; padding: 12px 14px; font-size: 17px; margin: 12px 0; }
+  .why-card { background: linear-gradient(135deg, #14365d, #0f766e); color: #fff; border-radius: 18px; padding: 18px; margin: 16px 0; box-shadow: 0 4px 14px rgba(20,54,93,.25); }
+  .why-card h3 { color: #ffcd00; margin-top: 0; }
+  .why-card p, .why-card li { color: #fff; font-size: 17px; }
+  .why-card ul { margin: 8px 0; padding-left: 22px; }
+  #app-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 96px; background: #14365d; color: #fff; font-size: 17px; font-weight: 700; border-radius: 999px; padding: 10px 18px; display: none; z-index: 60; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
+  .app-header .brand { color: #ffcd00; }
+  .app-header .app-name { color: #fff; }
+  .offline-line { color: #9ca3af; }
+  .card { box-shadow: 0 4px 14px rgba(20,54,93,.12); }
+</style>
+</head>
+<body>
+<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Garland App</span><span class="version-badge">v1.3.2</span></div>
+<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Garland App</span><span class="version-badge">v1.3.2</span></div>
+<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Garland App</span><span class="version-badge">v1.3.2</span></div>
+<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Garland App</span><span class="version-badge">v1.3.2</span></div>
+<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Garland App</span><span class="version-badge">v1.3.2</span></div>
+<header>
+  <h1>Garland App</h1>
+  <p>Easy setup for all Garland products — Aussie made, in Coolum, Queensland.</p>
+</header>
+<div class="offline-line">Offline mode &middot; Data stays on this device</div>
+<div class="offline-line">Offline mode &middot; Data stays on this device</div>
+<div class="offline-line">Offline mode &middot; Data stays on this device</div>
+<div class="offline-line">Offline mode &middot; Data stays on this device</div>
+<div class="offline-line">Offline mode &middot; Data stays on this device</div>
+<main>
+  <div class="app-page active" id="page-home">
+  <div class="banner">Welcome to Garland App — pick a product, follow the 3-step setup, and start using it.</div>
+
+  <h2>Search products</h2>
+  <input type="search" id="search" placeholder="Search — try chatbot, music, or easy…" aria-label="Search products">
+
+  <h2>All products</h2>
+  <div class="grid" id="grid"></div>
+  <p id="noResults" class="hidden">No products match that search. Try “chatbot”, “music”, or “easy”.</p>
+
+  <div class="why-card"><h3>Why Garland?</h3><ul><li>Works offline — no internet needed.</li><li>One-off price — no subscription, no account.</li><li>Simple and clear — big buttons, plain words.</li><li>Instant — no waiting, no delays.</li><li>Made to help people.</li></ul><p>Honest note: this app does not beat big platforms on catalogue, scale, live network, or raw capability. It wins on being simple, cheap, offline, and easy to use.</p></div>
+  </div>
+  <div class="app-page" id="page-setup"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Setup page. Follow the 3 steps — every button works straight away.</p>
+  <div class="wizard" id="wizard">
+    <h2>Setup wizard — 3 easy steps</h2>
+    <div class="step active" id="step1">
+      <p><strong>Step 1 — Pick a product.</strong></p>
+      <p>Choose one from the list above, or type it in the search box.</p>
+      <label>Product: <input type="text" id="chosen" placeholder="e.g. Garland Stream Chatbot" style="padding:8px;border-radius:8px;border:1px solid #444;background:#282828;color:#fff;"></label>
+      <br><br><button class="big" id="toStep2">Next: Download</button>
+    </div>
+    <div class="step" id="step2">
+      <p><strong>Step 2 — Download the zip.</strong></p>
+      <p>Open the product zip you bought, and unzip it on your computer.</p>
+      <p>Your chosen product: <strong id="chosenName">—</strong></p>
+      <button class="big" id="toStep3">Next: Follow the guide</button>
+      <button class="secondary" id="back1">Back</button>
+    </div>
+    <div class="step" id="step3">
+      <p><strong>Step 3 — Follow the setup guide.</strong></p>
+      <p>Open the README in the zip. It tells you, step by step, how to run it. Most products need no account and no API key to try them.</p>
+      <p>Need a real connection (Twitch, YouTube, Kick, Discord)? The README shows how, using your own account and key. Never share your key with anyone.</p>
+      <button class="big" id="done">Done — start using it</button>
+      <button class="secondary" id="back2">Back</button>
+    </div>
+    <div id="reply" aria-live="polite">Pick a product to start.</div>
+  </div>
+
+  </div>
+  <div class="app-page" id="page-bot"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Bot Control page. Start the bot, pick a platform, and try it in the chat below.</p>
+  <div class="wizard" id="botControl">
+    <h2>Bot Control — Twitch and social media</h2>
+    <p>Control your chatbot. Start it, pick a platform, and try it in the chat below.</p>
+    <p>
+      Platform:
+      <select id="platform" style="padding:8px;border-radius:8px;border:1px solid #444;background:#282828;color:#fff;">
+        <option>Twitch</option><option>YouTube</option><option>Kick</option><option>Discord</option>
+      </select>
+      <button class="big" id="startBot">Start bot</button>
+      <button class="secondary" id="stopBot">Stop bot</button>
+    </p>
+    <p>Status: <strong id="botStatus">Stopped</strong></p>
+    <div id="liveChat" style="background:#282828;border-radius:8px;padding:12px;min-height:80px;"></div>
+    <p>
+      <input type="text" id="testMsg" placeholder="Send a test message — try hi, or !song" style="padding:10px;border-radius:8px;border:1px solid #444;background:#282828;color:#fff;width:60%;">
+      <button id="sendTest">Send</button>
+    </p>
+    <p id="botStats">Messages: 0 · Replies: 0 · Commands: 0</p>
+  </div>
+
+  </div>
+  <div class="app-page" id="page-help"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: use the bar at the bottom to move between pages. Tap &larr; Back to Home on any page to come back here.</p>
+  <div class="help">
+    <h2>Social Media</h2>
+    <p><strong>Twitch:</strong> Create a Twitch account, then follow the TWITCH_SETUP.md guide in the Stream Chatbot zip. Use your own OAuth token, never share it.</p>
+    <p><strong>YouTube:</strong> Create a YouTube channel, then follow the YouTube Chatbot README. Use your own API key, never share it.</p>
+    <p><strong>Kick:</strong> Create a Kick account, then follow the Kick Chatbot README. Use your own API key, never share it.</p>
+    <p><strong>Discord:</strong> Create a Discord server and bot, then follow the Discord Chatbot README. Use your own bot token, never share it.</p>
+    <p>All four are starters — they do not connect to real chat until you set them up with your own account and key.</p>
+  </div>
+
+  <div class="help">
+    <h2>Help</h2>
+    <p><strong>How do I run the app?</strong> Open app.html in your web browser. No install, no account, works offline.</p>
+    <p><strong>How do I set up a chatbot?</strong> Pick the chatbot, download its zip, open its README, and follow the 5 steps. Try it first.</p>
+    <p><strong>How do I set up Music or Video?</strong> Open player.html or video.html in your browser. No account needed.</p>
+    <p><strong>What if I get stuck?</strong> Read the README in the product zip, or ask a trusted person to help. Do not share passwords or API keys.</p>
+    <p><strong>What is this app?</strong> A single-file web app — open it in your browser, no install needed. It helps you find and set up the products.</p>
+  </div>
+  </div>
+<div class="app-page" id="page-settings"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: use the bar at the bottom to move between pages. Tap &larr; Back to Home on any page to come back here.</p><h2>Settings</h2>
+<div class="card"><h3>Display</h3>
+<p><button type="button" class="text-size-btn" onclick="toggleTextSize()">Bigger text</button></p>
+<p><button type="button" class="secondary" onclick="resetGarlandApp()">Reset — clear search, stop the bot, start again</button></p></div>
+<div class="card"><h3>Offline mode</h3>
+<p>Offline mode is on — this app works without internet. Nothing is sent anywhere.</p></div>
+<div class="card"><h3>Privacy</h3>
+<p>No account, no login. What you enter stays on this device. Nothing is collected, stored online, or shared.</p></div>
+</div>
+  <footer style="text-align:center;color:#888;font-size:15px;padding:16px;">Garland App v1.3.2 &middot; Offline &middot; Data stays on this device</footer>
+</main>
+<script>
+var PRODUCTS = [
+  {name: "AI Business Prompt Pack", price: 29, desc: "50 prompts for business, email, quotes and social posts."},
+  {name: "n8n Automation Starter Pack", price: 49, desc: "3 n8n workflows for leads, orders and enquiries."},
+  {name: "AI Chatbot Starter Kit", price: 49, desc: "Single-file chatbot for a business website."},
+  {name: "Garland AI Assistant Starter Kit", price: 49, desc: "A friendly AI assistant template."},
+  {name: "Garland AI Shield — Intrusion Guard", price: 49, desc: "Scans logs and flags suspicious activity for review."},
+  {name: "Garland Defence Logistics AI", price: 99, desc: "Training, maintenance and supply lists."},
+  {name: "Garland SatNav Defence — Route Planner", price: 79, desc: "Route planner with maps and waypoints."},
+  {name: "Garland Submarine Detection Simulator", price: 99, desc: "Training simulator for sonar contacts."},
+  {name: "Garland AI Guardian", price: 99, desc: "Design and tool to flag AI attacks for human review."},
+  {name: "Garland Open AI", price: 49, desc: "Open-source AI assistant starter, with quad."},
+  {name: "Garland Smart Glasses Software", price: 49, desc: "Browser HUD in the style of smart glasses."},
+  {name: "Garland Music", price: 49, desc: "Music player starter, 10 playlists, 50 tracks."},
+  {name: "Garland Video", price: 49, desc: "Video site starter, 20 videos, 5 channels."},
+  {name: "Garland Stream Chatbot", price: 49, desc: "Chatbot for YouTube, Twitch and Kick, with empathy."},
+  {name: "YouTube Chatbot", price: 49, desc: "Chatbot for YouTube Live chat."},
+  {name: "Kick Chatbot", price: 49, desc: "Chatbot for Kick chat."},
+  {name: "Discord Chatbot", price: 49, desc: "Chatbot for Discord."},
+  {name: "Garland Console Chat Companion", price: 49, desc: "Chat overlay for PlayStation and Xbox streamers. No PlayStation / Xbox Party Chat access."},
+  {name: "Garland Party Chat Bot", price: 49, desc: "Party chat companion for console players. No PlayStation / Xbox Party Chat access."},
+  {name: "Garland Bot API", price: 49, desc: "Public API for the chatbots. Runs locally."},
+  {name: "Garland Easy Assistant", price: 49, desc: "Simple assistant for people with learning difficulties."},
+  {name: "Garland Blind Gamer Companion", price: 49, desc: "Voice helper to help blind people play games."}
+];
+function render(list) {
+  var grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  document.getElementById("noResults").classList.toggle("hidden", list.length > 0);
+  list.forEach(function(p) {
+    var card = document.createElement("div");
+    card.className = "card";
+    var h = document.createElement("h3");
+    h.textContent = p.name;
+    var d = document.createElement("p");
+    d.textContent = p.desc;
+    var pr = document.createElement("div");
+    pr.className = "price";
+    pr.textContent = "US$" + p.price;
+    var b = document.createElement("button");
+    b.textContent = "Set up this one";
+    b.addEventListener("click", function() {
+      document.getElementById("chosen").value = p.name;
+      showStep(2);
+      showAppPage("setup");
+      showAppPage("setup");
+      showAppPage("setup");
+      showAppPage("setup");
+      showAppPage("setup");
+      document.getElementById("chosenName").textContent = p.name;
+      document.getElementById("reply").textContent = "Great choice — " + p.name + ". Next, download its zip.";
+    });
+    card.appendChild(h); card.appendChild(d); card.appendChild(pr); card.appendChild(b);
+    grid.appendChild(card);
+  });
+}
+function showStep(n) {
+  [1,2,3].forEach(function(i) {
+    document.getElementById("step" + i).classList.toggle("active", i === n);
+  });
+}
+render(PRODUCTS);
+document.getElementById("search").addEventListener("input", function(e) {
+  var q = e.target.value.toLowerCase();
+  render(PRODUCTS.filter(function(p) {
+    return p.name.toLowerCase().indexOf(q) !== -1 || p.desc.toLowerCase().indexOf(q) !== -1;
+  }));
+});
+document.getElementById("toStep2").addEventListener("click", function() {
+  var name = document.getElementById("chosen").value.trim() || "a Garland product";
+  document.getElementById("chosenName").textContent = name;
+  showStep(2);
+  document.getElementById("reply").textContent = "Step 2 — download the zip for " + name + ".";
+});
+document.getElementById("toStep3").addEventListener("click", function() {
+  showStep(3);
+  document.getElementById("reply").textContent = "Step 3 — open the README in the zip and follow it, one step at a time.";
+});
+document.getElementById("back1").addEventListener("click", function() { showStep(1); });
+document.getElementById("back2").addEventListener("click", function() { showStep(2); });
+document.getElementById("done").addEventListener("click", function() {
+  document.getElementById("reply").textContent = "You're all set. Have fun, and ask for help if you get stuck.";
+  document.getElementById("chosen").value = "";
+  showStep(1);
+  showAppPage("home");
+});
+function resetGarlandApp() {
+  document.getElementById("search").value = "";
+  render(PRODUCTS);
+  document.getElementById("chosen").value = "";
+  showStep(1);
+  botOn = false;
+  msgCount = 0; replyCount = 0; cmdCount = 0;
+  document.getElementById("botStatus").textContent = "Stopped";
+  document.getElementById("liveChat").innerHTML = "";
+  document.getElementById("botStats").textContent = "Messages: 0 · Replies: 0 · Commands: 0";
+  document.getElementById("reply").textContent = "Pick a product to start.";
+  showAppPage("home");
+}
+// Bot Control — no real platform connection
+var botOn = false, msgCount = 0, replyCount = 0, cmdCount = 0;
+function botSay(text) {
+  var chat = document.getElementById("liveChat");
+  var line = document.createElement("p");
+  line.textContent = text;
+  chat.appendChild(line);
+}
+function botReply(msg) {
+  var lower = msg.toLowerCase();
+  msgCount++;
+  var reply = null;
+  if (lower.indexOf("!song") !== -1) { reply = "Now playing: a tune, just for this stream."; cmdCount++; }
+  else if (lower.indexOf("!hello") !== -1) { reply = "Hey there, lovely to see you here!"; cmdCount++; }
+  else if (lower.indexOf("sad") !== -1 || lower.indexOf("down") !== -1) { reply = "That sounds tough. Take your time, we're here with you."; }
+  else if (lower.indexOf("hi") !== -1 || lower.indexOf("hello") !== -1) { reply = "Hi! So glad you stopped by."; }
+  else if (lower.indexOf("gg") !== -1) { reply = "GG! That was a great game."; }
+  else if (msg.trim().length > 0) { reply = "Thanks for chatting — I hear you."; }
+  if (reply) { replyCount++; botSay("Bot: " + reply); }
+  document.getElementById("botStats").textContent = "Messages: " + msgCount + " · Replies: " + replyCount + " · Commands: " + cmdCount;
+}
+document.getElementById("startBot").addEventListener("click", function() {
+  botOn = true;
+  var p = document.getElementById("platform").value;
+  document.getElementById("botStatus").textContent = "Running — " + p;
+  botSay("Bot: Hello everyone, I'm here! This is Garland Bot on " + p + ".");
+});
+document.getElementById("stopBot").addEventListener("click", function() {
+  botOn = false;
+  document.getElementById("botStatus").textContent = "Stopped";
+  botSay("Bot: Taking a break — see you soon!");
+});
+document.getElementById("testMsg").addEventListener("keydown", function(e) { if (e.key === "Enter") { document.getElementById("sendTest").click(); } });
+document.getElementById("platform").addEventListener("change", function() {
+  if (botOn) { document.getElementById("botStatus").textContent = "Running — " + this.value; }
+});
+document.getElementById("testMsg").addEventListener("keydown", function(e) { if (e.key === "Enter") { document.getElementById("sendTest").click(); } });
+document.getElementById("platform").addEventListener("change", function() {
+  if (botOn) { document.getElementById("botStatus").textContent = "Running — " + this.value; }
+});
+document.getElementById("testMsg").addEventListener("keydown", function(e) { if (e.key === "Enter") { document.getElementById("sendTest").click(); } });
+document.getElementById("platform").addEventListener("change", function() {
+  if (botOn) { document.getElementById("botStatus").textContent = "Running — " + this.value; }
+});
+document.getElementById("testMsg").addEventListener("keydown", function(e) { if (e.key === "Enter") { document.getElementById("sendTest").click(); } });
+document.getElementById("platform").addEventListener("change", function() {
+  if (botOn) { document.getElementById("botStatus").textContent = "Running — " + this.value; }
+});
+document.getElementById("testMsg").addEventListener("keydown", function(e) { if (e.key === "Enter") { document.getElementById("sendTest").click(); } });
+document.getElementById("platform").addEventListener("change", function() {
+  if (botOn) { document.getElementById("botStatus").textContent = "Running — " + this.value; }
+});
+document.getElementById("sendTest").addEventListener("click", function() {
+  var msg = document.getElementById("testMsg").value;
+  if (!msg.trim()) return;
+  botSay("You: " + msg);
+  if (botOn) { botReply(msg); } else { botSay("Bot is stopped — press Start bot first."); }
+  document.getElementById("testMsg").value = "";
+});
+</script>
+<nav class="app-nav" aria-label="App pages"><button type="button" data-page="home" class="active" onclick="showAppPage('home')">🏠 Home</button><button type="button" data-page="setup" onclick="showAppPage('setup')">🧭 Setup</button><button type="button" data-page="bot" onclick="showAppPage('bot')">💬 Bot Control</button><button type="button" data-page="settings" onclick="showAppPage('settings')">⚙️ Settings</button><button type="button" data-page="help" onclick="showAppPage('help')">❓ Help</button></nav><div id="app-toast" role="status"></div>
+
+<script>
+/* v1.3.2 app shell: separate pages + text size */
+(function(){
+  var toastTimer = null;
+  window.showAppPage = function(name){
+    var pages = document.querySelectorAll(".app-page");
+    for (var i=0;i<pages.length;i++){ pages[i].classList.remove("active"); }
+    var el = document.getElementById("page-" + name);
+    if (el) { el.classList.add("active"); }
+    var btns = document.querySelectorAll(".app-nav button");
+    for (var j=0;j<btns.length;j++){
+      btns[j].classList.toggle("active", btns[j].getAttribute("data-page") === name);
+    }
+    var toast = document.getElementById("app-toast");
+    if (toast){
+      var label = name.charAt(0).toUpperCase() + name.slice(1);
+      toast.textContent = "Opened " + label + " page.";
+      toast.style.display = "block";
+      if (toastTimer) { clearTimeout(toastTimer); }
+      toastTimer = setTimeout(function(){ toast.style.display = "none"; }, 1800);
+    }
+    if (window.scrollTo) { window.scrollTo(0,0); }
+  };
+  window.__bigText = false;
+  window.toggleTextSize = function(){
+    window.__bigText = !window.__bigText;
+    document.body.style.fontSize = window.__bigText ? "21px" : "18px";
+    var btns = document.querySelectorAll(".text-size-btn");
+    for (var i=0;i<btns.length;i++){ btns[i].textContent = window.__bigText ? "Normal text" : "Bigger text"; }
+  };
+})();
+</script>
+
+
+
+
+</body>
+</html>
