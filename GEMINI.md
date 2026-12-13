@@ -28,9 +28,9 @@ plain-language answers, rephrase things simply, and help draft text.
 
 ### Honest limits
 
-Garland does **not** beat Gemini on raw capability, model size, or scale —
+Xgo does **not** beat Gemini on raw capability, model size, or scale —
 Gemini is built by Google, with far bigger models and infrastructure.
-What Garland offers instead, honestly: a simple offline demo that works with
+What Xgo offers instead, honestly: a simple offline demo that works with
 no key, a one-off price with no subscription, and an app made to help people.
 Gemini is a separate Google service with its own terms, pricing, rate limits
 and availability; the buyer is responsible for their own key and use.

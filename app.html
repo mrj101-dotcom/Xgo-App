@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Garland App — Easy Setup Program</title>
-<!-- Garland App v1.3.2 — single-file web app, works offline, no account -->
+<title>Xgo App — Easy Setup Program</title>
+<!-- Xgo App v1.3.2 — single-file web app, works offline, no account -->
 <style>
   * { box-sizing: border-box; }
   body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #121212; color: #fff; font-size: 18px; }
@@ -59,14 +59,14 @@
 </style>
 </head>
 <body>
-<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Garland App</span><span class="version-badge">v1.3.2</span></div>
-<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Garland App</span><span class="version-badge">v1.3.2</span></div>
-<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Garland App</span><span class="version-badge">v1.3.2</span></div>
-<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Garland App</span><span class="version-badge">v1.3.2</span></div>
-<div class="app-header"><span class="brand">GARLAND</span><span class="app-name">Garland App</span><span class="version-badge">v1.3.2</span></div>
+<div class="app-header"><span class="brand">XGO</span><span class="app-name">Xgo App</span><span class="version-badge">v1.3.2</span></div>
+<div class="app-header"><span class="brand">XGO</span><span class="app-name">Xgo App</span><span class="version-badge">v1.3.2</span></div>
+<div class="app-header"><span class="brand">XGO</span><span class="app-name">Xgo App</span><span class="version-badge">v1.3.2</span></div>
+<div class="app-header"><span class="brand">XGO</span><span class="app-name">Xgo App</span><span class="version-badge">v1.3.2</span></div>
+<div class="app-header"><span class="brand">XGO</span><span class="app-name">Xgo App</span><span class="version-badge">v1.3.2</span></div>
 <header>
-  <h1>Garland App</h1>
-  <p>Easy setup for all Garland products — Aussie made, in Coolum, Queensland.</p>
+  <h1>Xgo App</h1>
+  <p>Easy setup for all Xgo products — Aussie made, in Coolum, Queensland.</p>
 </header>
 <div class="offline-line">Offline mode &middot; Data stays on this device</div>
 <div class="offline-line">Offline mode &middot; Data stays on this device</div>
@@ -75,7 +75,7 @@
 <div class="offline-line">Offline mode &middot; Data stays on this device</div>
 <main>
   <div class="app-page active" id="page-home">
-  <div class="banner">Welcome to Garland App — pick a product, follow the 3-step setup, and start using it.</div>
+  <div class="banner">Welcome to Xgo App — pick a product, follow the 3-step setup, and start using it.</div>
 
   <h2>Search products</h2>
   <input type="search" id="search" placeholder="Search — try chatbot, music, or easy…" aria-label="Search products">
@@ -84,7 +84,7 @@
   <div class="grid" id="grid"></div>
   <p id="noResults" class="hidden">No products match that search. Try “chatbot”, “music”, or “easy”.</p>
 
-  <div class="why-card"><h3>Why Garland?</h3><ul><li>Works offline — no internet needed.</li><li>One-off price — no subscription, no account.</li><li>Simple and clear — big buttons, plain words.</li><li>Instant — no waiting, no delays.</li><li>Made to help people.</li></ul><p>Honest note: this app does not beat big platforms on catalogue, scale, live network, or raw capability. It wins on being simple, cheap, offline, and easy to use.</p></div>
+  <div class="why-card"><h3>Why Xgo?</h3><ul><li>Works offline — no internet needed.</li><li>One-off price — no subscription, no account.</li><li>Simple and clear — big buttons, plain words.</li><li>Instant — no waiting, no delays.</li><li>Made to help people.</li></ul><p>Honest note: this app does not beat big platforms on catalogue, scale, live network, or raw capability. It wins on being simple, cheap, offline, and easy to use.</p></div>
   </div>
   <div class="app-page" id="page-setup"><button class="back-btn" type="button" onclick="showAppPage('home')">&larr; Back to Home</button><p class="hint-box">Tip: you are on the Setup page. Follow the 3 steps — every button works straight away.</p>
   <div class="wizard" id="wizard">
@@ -92,7 +92,7 @@
     <div class="step active" id="step1">
       <p><strong>Step 1 — Pick a product.</strong></p>
       <p>Choose one from the list above, or type it in the search box.</p>
-      <label>Product: <input type="text" id="chosen" placeholder="e.g. Garland Stream Chatbot" style="padding:8px;border-radius:8px;border:1px solid #444;background:#282828;color:#fff;"></label>
+      <label>Product: <input type="text" id="chosen" placeholder="e.g. Xgo Stream Chatbot" style="padding:8px;border-radius:8px;border:1px solid #444;background:#282828;color:#fff;"></label>
       <br><br><button class="big" id="toStep2">Next: Download</button>
     </div>
     <div class="step" id="step2">
@@ -163,32 +163,32 @@
 <div class="card"><h3>Privacy</h3>
 <p>No account, no login. What you enter stays on this device. Nothing is collected, stored online, or shared.</p></div>
 </div>
-  <footer style="text-align:center;color:#888;font-size:15px;padding:16px;">Garland App v1.3.2 &middot; Offline &middot; Data stays on this device</footer>
+  <footer style="text-align:center;color:#888;font-size:15px;padding:16px;">Xgo App v1.3.2 &middot; Offline &middot; Data stays on this device</footer>
 </main>
 <script>
 var PRODUCTS = [
   {name: "AI Business Prompt Pack", price: 29, desc: "50 prompts for business, email, quotes and social posts."},
   {name: "n8n Automation Starter Pack", price: 49, desc: "3 n8n workflows for leads, orders and enquiries."},
   {name: "AI Chatbot Starter Kit", price: 49, desc: "Single-file chatbot for a business website."},
-  {name: "Garland AI Assistant Starter Kit", price: 49, desc: "A friendly AI assistant template."},
-  {name: "Garland AI Shield — Intrusion Guard", price: 49, desc: "Scans logs and flags suspicious activity for review."},
-  {name: "Garland Defence Logistics AI", price: 99, desc: "Training, maintenance and supply lists."},
-  {name: "Garland SatNav Defence — Route Planner", price: 79, desc: "Route planner with maps and waypoints."},
-  {name: "Garland Submarine Detection Simulator", price: 99, desc: "Training simulator for sonar contacts."},
-  {name: "Garland AI Guardian", price: 99, desc: "Design and tool to flag AI attacks for human review."},
-  {name: "Garland Open AI", price: 49, desc: "Open-source AI assistant starter, with quad."},
-  {name: "Garland Smart Glasses Software", price: 49, desc: "Browser HUD in the style of smart glasses."},
-  {name: "Garland Music", price: 49, desc: "Music player starter, 10 playlists, 50 tracks."},
-  {name: "Garland Video", price: 49, desc: "Video site starter, 20 videos, 5 channels."},
-  {name: "Garland Stream Chatbot", price: 49, desc: "Chatbot for YouTube, Twitch and Kick, with empathy."},
+  {name: "Xgo AI Assistant Starter Kit", price: 49, desc: "A friendly AI assistant template."},
+  {name: "Xgo AI Shield — Intrusion Guard", price: 49, desc: "Scans logs and flags suspicious activity for review."},
+  {name: "Xgo Defence Logistics AI", price: 99, desc: "Training, maintenance and supply lists."},
+  {name: "Xgo SatNav Defence — Route Planner", price: 79, desc: "Route planner with maps and waypoints."},
+  {name: "Xgo Submarine Detection Simulator", price: 99, desc: "Training simulator for sonar contacts."},
+  {name: "Xgo AI Guardian", price: 99, desc: "Design and tool to flag AI attacks for human review."},
+  {name: "Xgo Open AI", price: 49, desc: "Open-source AI assistant starter, with quad."},
+  {name: "Xgo Smart Glasses Software", price: 49, desc: "Browser HUD in the style of smart glasses."},
+  {name: "Xgo Music", price: 49, desc: "Music player starter, 10 playlists, 50 tracks."},
+  {name: "Xgo Video", price: 49, desc: "Video site starter, 20 videos, 5 channels."},
+  {name: "Xgo Stream Chatbot", price: 49, desc: "Chatbot for YouTube, Twitch and Kick, with empathy."},
   {name: "YouTube Chatbot", price: 49, desc: "Chatbot for YouTube Live chat."},
   {name: "Kick Chatbot", price: 49, desc: "Chatbot for Kick chat."},
   {name: "Discord Chatbot", price: 49, desc: "Chatbot for Discord."},
-  {name: "Garland Console Chat Companion", price: 49, desc: "Chat overlay for PlayStation and Xbox streamers. No PlayStation / Xbox Party Chat access."},
-  {name: "Garland Party Chat Bot", price: 49, desc: "Party chat companion for console players. No PlayStation / Xbox Party Chat access."},
-  {name: "Garland Bot API", price: 49, desc: "Public API for the chatbots. Runs locally."},
-  {name: "Garland Easy Assistant", price: 49, desc: "Simple assistant for people with learning difficulties."},
-  {name: "Garland Blind Gamer Companion", price: 49, desc: "Voice helper to help blind people play games."}
+  {name: "Xgo Console Chat Companion", price: 49, desc: "Chat overlay for PlayStation and Xbox streamers. No PlayStation / Xbox Party Chat access."},
+  {name: "Xgo Party Chat Bot", price: 49, desc: "Party chat companion for console players. No PlayStation / Xbox Party Chat access."},
+  {name: "Xgo Bot API", price: 49, desc: "Public API for the chatbots. Runs locally."},
+  {name: "Xgo Easy Assistant", price: 49, desc: "Simple assistant for people with learning difficulties."},
+  {name: "Xgo Blind Gamer Companion", price: 49, desc: "Voice helper to help blind people play games."}
 ];
 function render(list) {
   var grid = document.getElementById("grid");
@@ -234,7 +234,7 @@ document.getElementById("search").addEventListener("input", function(e) {
   }));
 });
 document.getElementById("toStep2").addEventListener("click", function() {
-  var name = document.getElementById("chosen").value.trim() || "a Garland product";
+  var name = document.getElementById("chosen").value.trim() || "a Xgo product";
   document.getElementById("chosenName").textContent = name;
   showStep(2);
   document.getElementById("reply").textContent = "Step 2 — download the zip for " + name + ".";
@@ -289,7 +289,7 @@ document.getElementById("startBot").addEventListener("click", function() {
   botOn = true;
   var p = document.getElementById("platform").value;
   document.getElementById("botStatus").textContent = "Running — " + p;
-  botSay("Bot: Hello everyone, I'm here! This is Garland Bot on " + p + ".");
+  botSay("Bot: Hello everyone, I'm here! This is Xgo Bot on " + p + ".");
 });
 document.getElementById("stopBot").addEventListener("click", function() {
   botOn = false;

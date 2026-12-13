@@ -1,10 +1,10 @@
-# Garland App — Easy Setup Program
+# Xgo App — Easy Setup Program
 
 **Price: US$19**
 
 - **Version:** 1.3.2 (single-file web app demo, works offline, no account).
 
-One app that makes all the Garland products easy to set up and use.
+One app that makes all the Xgo products easy to set up and use.
 
 ## What's new in v1.3.0 (Dec 2026)
 
@@ -19,7 +19,7 @@ One app that makes all the Garland products easy to set up and use.
 
 ## What it does
 
-- **Home screen** with big buttons for all 22 Garland AI products, with prices and a short description of each.
+- **Home screen** with big buttons for all 22 Xgo AI products, with prices and a short description of each.
 - **Search box** — type "chatbot", "music" or "easy" to find a product fast.
 - **Setup wizard** in 3 easy steps: 1) pick a product, 2) download its zip, 3) follow the setup guide in its README.
 - **Bot Control panel** — start / stop the chatbot, switch platform (Twitch / YouTube / Kick / Discord), see the chat, see stats, and send a test message. Demo only, no real platform connection.
@@ -65,7 +65,7 @@ Gemini is Google's multimodal AI — Gemini 3.8 Flash by default (text/image/aud
 No Gemini 5 exists as of Dec 2026 — latest is Gemini 3.8 Flash / Gemini 3 Pro. Updated Dec 2026.
 
 
-**Honest limits:** Garland does not beat Gemini on raw capability, model size, or scale. What this product offers instead: a simple offline demo, a one-off price with no subscription, and an app made to help people. Gemini is a separate Google service with its own terms, pricing and limits.
+**Honest limits:** Xgo does not beat Gemini on raw capability, model size, or scale. What this product offers instead: a simple offline demo, a one-off price with no subscription, and an app made to help people. Gemini is a separate Google service with its own terms, pricing and limits.
 
 ## Checks run (v1.3.0)
 
